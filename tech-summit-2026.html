@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 科技峰会 | Tech Summit 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 导航栏 */
+        nav {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+        }
+
+        /* 英雄区 */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), 
+                        url('https://images.unsplash.com/photo-1540575467035-0c2c5edafd71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 8rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* 主要内容区 */
+        .container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        /* 关于活动 */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .about-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .about-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        /* 日程安排 */
+        .schedule {
+            background-color: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .schedule-item {
+            border-left: 3px solid #3498db;
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .schedule-time {
+            font-weight: bold;
+            color: #3498db;
+        }
+
+        /* 演讲嘉宾 */
+        .speakers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .speaker-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .speaker-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .speaker-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .speaker-info {
+            padding: 1.5rem;
+        }
+
+        .speaker-name {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .speaker-title {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* 注册区 */
+        .register {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .register h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .register p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: #34495e;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Tech Summit 2026</div>
+            <ul class="nav-links">
+                <li><a href="#about">关于活动</a></li>
+                <li><a href="#schedule">日程安排</a></li>
+                <li><a href="#speakers">演讲嘉宾</a></li>
+                <li><a href="#register">立即注册</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <section class="hero">
+        <h1>2026 全球科技创新峰会</h1>
+        <p>汇聚全球顶尖科技领袖，共话人工智能、云计算与未来科技发展趋势</p>
+        <a href="#register" class="btn">立即报名</a>
+    </section>
+
+    <!-- 关于活动 -->
+    <section id="about" class="container">
+        <h2 class="section-title">关于活动</h2>
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>活动亮点</h3>
+                <p>汇聚全球50+科技巨头，100+行业领袖，带来前沿技术分享与深度洞察。</p>
+            </div>
+            <div class="about-card">
+                <h3>时间地点</h3>
+                <p>2026年6月15-16日 | 上海国际会议中心</p>
+            </div>
+            <div class="about-card">
+                <h3>参与人群</h3>
+                <p>CTO、技术总监、研发经理、架构师及科技创业者等。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 日程安排 -->
+    <section id="schedule" class="container">
+        <h2 class="section-title">日程安排</h2>
+        <div class="schedule">
+            <div class="schedule-item">
+                <div class="schedule-time">09:00 - 09:30</div>
+                <h4>开幕式 & 主办方致辞</h4>
+                <p>由大会主席及主办方代表致欢迎词，介绍峰会主题与愿景。</p>
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-time">09:30 - 10:30</div>
+                <h4>主题演讲：AI 驱动的产业变革</h4>
+                <p>特邀嘉宾：OpenAI 联合创始人 Ilya Sutskever</p>
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-time">10:45 - 12:00</div>
+                <h4>圆桌论坛：云计算的下一个十年</h4>
+                <p>AWS、阿里云、腾讯云等云厂商高管深度对话。</p>
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-time">14:00 - 17:00</div>
+                <h4>技术分论坛</h4>
+                <p>涵盖大模型应用、边缘计算、数据安全等多个技术专场。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 演讲嘉宾 -->
+    <section id="speakers" class="container">
+        <h2 class="section-title">演讲嘉宾</h2>
+        <div class="speakers-grid">
+            <div class="speaker-card">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="演讲嘉宾" class="speaker-img">
+                <div class="speaker-info">
+                    <div class="speaker-name">李明</div>
+                    <div class="speaker-title">阿里云首席技术官</div>
+                    <p>深耕云计算领域15年，主导多项核心技术研发。</p>
+                </div>
+            </div>
+            <div class="speaker-card">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="演讲嘉宾" class="speaker-img">
+                <div class="speaker-info">
+                    <div class="speaker-name">张婷</div>
+                    <div class="speaker-title">腾讯AI实验室主任</div>
+                    <p>专注大模型与多模态交互研究，多篇论文发表于顶会。</p>
+                </div>
+            </div>
+            <div class="speaker-card">
+                <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="演讲嘉宾" class="speaker-img">
+                <div class="speaker-info">
+                    <div class="speaker-name">王浩</div>
+                    <div class="speaker-title">字节跳动架构师</div>
+                    <p>主导抖音推荐系统架构升级，支撑亿级并发场景。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 注册区 -->
+    <section id="register" class="register">
+        <h2>立即注册，锁定席位</h2>
+        <p>早鸟票限时优惠中，名额有限，先到先得</p>
+        <a href="#" class="btn">注册参会</a>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>&copy; 2026 全球科技创新峰会 | 版权所有</p>
+        <p>联系方式：info@techsummit2026.com</p>
+    </footer>
+</body>
+</html>
